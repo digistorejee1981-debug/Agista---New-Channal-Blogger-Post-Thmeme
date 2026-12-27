@@ -1,0 +1,6 @@
+{
+  "name": "AGISTA",
+  "description": "Modern professional business and magazine Blogger theme featuring editorial storytelling, corporate insights, responsive layouts, and downloadable Blogger XML template.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

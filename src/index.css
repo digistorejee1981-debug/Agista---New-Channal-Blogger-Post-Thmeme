@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-agista-blue: #174EA6;
+  --color-agista-blue-dark: #123D85;
+  --color-agista-navy: #101D35;
+  --color-agista-navy-soft: #182947;
+  --color-agista-gold: #F5B942;
+  --color-agista-gold-dark: #D99B26;
+  --color-agista-bg: #F5F7FA;
+  --color-agista-surface: #FFFFFF;
+  --color-agista-ink: #252B36;
+  --color-agista-muted: #5A6475;
+  --color-agista-border: #E2E7EF;
+
+  --font-serif: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--color-agista-ink);
+    background-color: var(--color-agista-bg);
+  }
+
+  h1, h2, h3, .font-editorial {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-agista-blue);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth scrolling news ticker */
+@keyframes agista-ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.agista-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: agista-ticker 38s linear infinite;
+}
+
+.agista-ticker-wrapper:hover .agista-ticker-track,
+.agista-ticker-wrapper:focus-within .agista-ticker-track {
+  animation-play-state: paused;
+}
+
+/* Subtle image hover zoom */
+.editorial-img-zoom {
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.group:hover .editorial-img-zoom {
+  transform: scale(1.045);
+}
+
+/* Subtle hero slide transition */
+@keyframes agista-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: agista-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .agista-ticker-track {
+    animation: none;
+  }
+  .editorial-img-zoom {
+    transition: none;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+}
+
+/* Editorial drop cap for opening paragraph of article details */
+.article-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 3.35rem;
+  line-height: 0.85;
+  float: left;
+  margin-right: 0.65rem;
+  margin-top: 0.25rem;
+  color: var(--color-agista-navy);
+}
